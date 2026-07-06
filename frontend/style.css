@@ -1,0 +1,251 @@
+/* frontend/style.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f4f6f9;
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+h1 {
+    margin-bottom: 1.5rem;
+    color: #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.auth-panel {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+.auth-panel .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.auth-panel label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+}
+.auth-panel input {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    width: 160px;
+}
+.auth-panel button {
+    padding: 0.5rem 1.2rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    height: 38px;
+    align-self: flex-end;
+}
+.auth-panel button:hover {
+    background: #2563eb;
+}
+.auth-panel .logout-btn {
+    background: #ef4444;
+}
+.auth-panel .logout-btn:hover {
+    background: #dc2626;
+}
+#userInfo {
+    font-weight: 600;
+    color: #1e293b;
+    align-self: center;
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+    background: #e2e8f0;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+}
+.admin-section {
+    background: #fef9c3;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    border: 1px solid #fde047;
+    display: none;
+}
+.admin-section.visible {
+    display: block;
+}
+.admin-section input {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    margin-right: 0.5rem;
+    width: 200px;
+}
+.admin-section button {
+    padding: 0.5rem 1.2rem;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.admin-section button:hover {
+    background: #1e293b;
+}
+.book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.book-item {
+    background: white;
+    padding: 1.2rem 1.8rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.book-info {
+    flex: 2;
+    min-width: 200px;
+}
+.book-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+.book-info .author {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+.book-info .desc {
+    color: #334155;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+.book-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.stars {
+    display: flex;
+    gap: 0.2rem;
+    font-size: 1.6rem;
+    cursor: pointer;
+    user-select: none;
+}
+.stars span {
+    color: #cbd5e1;
+    transition: 0.15s;
+}
+.stars span.active {
+    color: #facc15;
+}
+.stars span.hover {
+    color: #fde047;
+}
+.avg-rating {
+    background: #f1f5f9;
+    padding: 0.2rem 0.8rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.admin-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+.admin-actions button {
+    padding: 0.2rem 0.8rem;
+    border: none;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-edit {
+    background: #eab308;
+    color: white;
+}
+.btn-delete {
+    background: #ef4444;
+    color: white;
+}
+.btn-edit:hover {
+    background: #ca8a04;
+}
+.btn-delete:hover {
+    background: #dc2626;
+}
+.hidden {
+    display: none !important;
+}
+.msg {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #16a34a;
+}
+.msg.error {
+    color: #dc2626;
+}
+.edit-form {
+    margin-top: 0.5rem;
+    background: #f8fafc;
+    padding: 0.8rem;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    width: 100%;
+}
+.edit-form input {
+    padding: 0.3rem 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.3rem;
+    flex: 1 1 120px;
+}
+.edit-form button {
+    padding: 0.3rem 1rem;
+    border: none;
+    border-radius: 0.3rem;
+    background: #22c55e;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+.edit-form button.cancel {
+    background: #94a3b8;
+}
+@media (max-width: 700px) {
+    .auth-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .auth-panel input {
+        width: 100%;
+    }
+    .book-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

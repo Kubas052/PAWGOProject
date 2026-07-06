@@ -1,0 +1,430 @@
+basePath: /api
+definitions:
+  handlers.BookInput:
+    properties:
+      author:
+        example: Andrzej Sapkowski
+        type: string
+      description:
+        example: Pierwsze wydanie
+        type: string
+      title:
+        example: Wiedźmin
+        type: string
+    required:
+    - author
+    - title
+    type: object
+  handlers.BookResponse:
+    properties:
+      Ratings:
+        items:
+          $ref: '#/definitions/models.Rating'
+        type: array
+      author:
+        type: string
+      avg_rating:
+        type: number
+      created_at:
+        type: string
+      creator:
+        $ref: '#/definitions/models.User'
+      description:
+        type: string
+      id:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  handlers.LoginInput:
+    properties:
+      password:
+        example: jan123
+        type: string
+      username:
+        example: jan
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  handlers.RatingInput:
+    properties:
+      score:
+        example: 5
+        maximum: 5
+        minimum: 1
+        type: integer
+    required:
+    - score
+    type: object
+  handlers.RegisterInput:
+    properties:
+      password:
+        example: jan123
+        minLength: 6
+        type: string
+      username:
+        example: jan
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  models.Book:
+    properties:
+      Ratings:
+        items:
+          $ref: '#/definitions/models.Rating'
+        type: array
+      author:
+        type: string
+      created_at:
+        type: string
+      creator:
+        $ref: '#/definitions/models.User'
+      description:
+        type: string
+      id:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  models.Rating:
+    properties:
+      book_id:
+        type: integer
+      created_at:
+        type: string
+      id:
+        type: integer
+      score:
+        type: integer
+      updated_at:
+        type: string
+      user:
+        $ref: '#/definitions/models.User'
+      user_id:
+        type: integer
+    type: object
+  models.User:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: integer
+      role:
+        type: string
+      username:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /books:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/handlers.BookResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Pobierz listę wszystkich książek
+      tags:
+      - Books
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Dane książki
+        in: body
+        name: book
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.BookInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Book'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Dodaj nową książkę (tylko admin)
+      tags:
+      - Books (Admin)
+  /books/{id}:
+    delete:
+      parameters:
+      - description: ID książki
+        in: path
+        name: id
+        required: true
+        type: integer
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Usuń książkę (tylko admin) – kasuje też oceny
+      tags:
+      - Books (Admin)
+    get:
+      parameters:
+      - description: ID książki
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: book, avg_rating
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Pobierz szczegóły książki
+      tags:
+      - Books
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID książki
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Nowe dane
+        in: body
+        name: book
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.BookInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Book'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Aktualizuj książkę (tylko admin)
+      tags:
+      - Books (Admin)
+  /books/{id}/rate:
+    post:
+      consumes:
+      - application/json
+      description: Jeśli użytkownik już ocenił, aktualizuje ocenę
+      parameters:
+      - description: ID książki
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Ocena
+        in: body
+        name: rating
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.RatingInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: zaktualizowana ocena
+          schema:
+            $ref: '#/definitions/models.Rating'
+        "201":
+          description: nowa ocena
+          schema:
+            $ref: '#/definitions/models.Rating'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Oceń książkę (1-5)
+      tags:
+      - Ratings
+  /books/{id}/ratings:
+    get:
+      parameters:
+      - description: ID książki
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Rating'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Pobierz wszystkie oceny książki
+      tags:
+      - Ratings
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Zwraca token JWT
+      parameters:
+      - description: Dane logowania
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.LoginInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: token
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: nieprawidłowe dane
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: błąd serwera
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Logowanie użytkownika
+      tags:
+      - Auth
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Tworzy konto użytkownika z rolą 'user'
+      parameters:
+      - description: Dane rejestracyjne
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.RegisterInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: id, username, role
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: błąd walidacji
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: błąd serwera
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Rejestracja nowego użytkownika
+      tags:
+      - Auth
+swagger: "2.0"

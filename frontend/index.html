@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteka -  Oceny książek</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<h1>Biblioteka <span style="font-size:1rem; font-weight:400;">oceniaj książki</span></h1>
+
+<!-- Login / register anelpanel  -->
+<div class="auth-panel" id="authPanel">
+  <div class="form-group">
+    <label>Login</label>
+    <input type="text" id="loginInput" placeholder="nazwa użytkownika" />
+  </div>
+  <div class="form-group">
+    <label>Hasło</label>
+    <input type="password" id="passwordInput" placeholder="min. 6 znaków" />
+  </div>
+  <button id="loginBtn">Zaloguj</button>
+  <button id="registerBtn" style="background:#8b5cf6;">Zarejestruj</button>
+  <button id="logoutBtn" class="logout-btn hidden">Wyloguj</button>
+  <span id="userInfo">Nie zalogowano</span>
+</div>
+
+<!-- Admin panel  -->
+<div class="admin-section" id="adminSection">
+  <h4>Dodaj nową książkę</h4>
+  <input type="text" id="newTitle" placeholder="Tytuł" />
+  <input type="text" id="newAuthor" placeholder="Autor" />
+  <input type="text" id="newDesc" placeholder="Opis (opcjonalnie)" />
+  <button id="addBookBtn">Dodaj książkę</button>
+  <span id="adminMsg" class="msg"></span>
+</div>
+
+<!-- Book list -->
+<div id="bookContainer">
+  <h2>Lista książek</h2>
+  <div class="book-list" id="bookList"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
